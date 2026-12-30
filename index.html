@@ -628,23 +628,8 @@
       text-decoration: underline;
     }
 
-    /* Keep full 4-column layout on wide-but-short laptop viewports; only scroll if needed */
-    @media (max-height: 680px) and (min-width: 1025px) {
-      html, body {
-        height: auto;
-        min-height: 100%;
-        overflow-y: auto;
-        overflow-x: hidden;
-      }
-
-      body {
-        padding: 14px clamp(18px, 2vw, 32px) 16px;
-        gap: 12px;
-      }
-    }
-
-    /* Responsive layout for tablets and phones (width-based only) */
-    @media (max-width: 1024px) {
+    /* Mobile-only stacking (desktop stays locked 100% viewport, no scroll) */
+    @media (max-width: 768px) {
       html, body {
         height: auto;
         min-height: 100%;
@@ -654,8 +639,8 @@
 
       body {
         grid-template-rows: auto auto auto;
-        padding: 20px 18px 28px;
-        gap: 18px;
+        padding: 18px 14px 24px;
+        gap: 16px;
       }
 
       .header {
@@ -665,36 +650,22 @@
       }
 
       .flow {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .stage-arrow {
         display: none;
       }
 
-      .steps {
-        gap: 6px;
+      .stage {
+        padding: 16px 14px;
       }
 
+      .steps,
       .stage[data-stage="3"] .steps {
         justify-content: flex-start;
         gap: 6px;
-      }
-
-      .cue {
-        white-space: normal;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .flow {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .stage {
-        padding: 16px 14px;
       }
 
       .footer {
@@ -703,6 +674,10 @@
         gap: 12px;
         padding-top: 8px;
         border-top: 1px solid var(--border);
+      }
+
+      .cue {
+        white-space: normal;
       }
 
       .kbd {
