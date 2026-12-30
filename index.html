@@ -628,8 +628,23 @@
       text-decoration: underline;
     }
 
-    /* Responsive layout for smaller laptops, tablets, and phones */
-    @media (max-width: 1120px), (max-height: 700px) {
+    /* Keep full 4-column layout on wide-but-short laptop viewports; only scroll if needed */
+    @media (max-height: 680px) and (min-width: 1025px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      body {
+        padding: 14px clamp(18px, 2vw, 32px) 16px;
+        gap: 12px;
+      }
+    }
+
+    /* Responsive layout for tablets and phones (width-based only) */
+    @media (max-width: 1024px) {
       html, body {
         height: auto;
         min-height: 100%;
@@ -659,6 +674,11 @@
       }
 
       .steps {
+        gap: 6px;
+      }
+
+      .stage[data-stage="3"] .steps {
+        justify-content: flex-start;
         gap: 6px;
       }
 
